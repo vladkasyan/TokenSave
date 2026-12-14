@@ -1,0 +1,96 @@
+{
+  "updatedAt": "2026-12-01",
+  "models": [
+    {
+      "modelPattern": "gpt-4o",
+      "displayName": "GPT-4o",
+      "provider": "openai",
+      "inputCostPer1M": 2.5,
+      "outputCostPer1M": 10.0
+    },
+    {
+      "modelPattern": "gpt-4o-mini",
+      "displayName": "GPT-4o mini",
+      "provider": "openai",
+      "inputCostPer1M": 0.15,
+      "outputCostPer1M": 0.6
+    },
+    {
+      "modelPattern": "gpt-4.1",
+      "displayName": "GPT-4.1",
+      "provider": "openai",
+      "inputCostPer1M": 2.0,
+      "outputCostPer1M": 8.0
+    },
+    {
+      "modelPattern": "gpt-4.1-mini",
+      "displayName": "GPT-4.1 mini",
+      "provider": "openai",
+      "inputCostPer1M": 0.4,
+      "outputCostPer1M": 1.6
+    },
+    {
+      "modelPattern": "o3-mini",
+      "displayName": "o3-mini",
+      "provider": "openai",
+      "inputCostPer1M": 1.1,
+      "outputCostPer1M": 4.4
+    },
+    {
+      "modelPattern": "claude-3-7-sonnet-latest",
+      "displayName": "Claude 3.7 Sonnet",
+      "provider": "anthropic",
+      "inputCostPer1M": 3.0,
+      "outputCostPer1M": 15.0
+    },
+    {
+      "modelPattern": "claude-3-5-sonnet-latest",
+      "displayName": "Claude 3.5 Sonnet",
+      "provider": "anthropic",
+      "inputCostPer1M": 3.0,
+      "outputCostPer1M": 15.0
+    },
+    {
+      "modelPattern": "claude-3-5-haiku-latest",
+      "displayName": "Claude 3.5 Haiku",
+      "provider": "anthropic",
+      "inputCostPer1M": 0.8,
+      "outputCostPer1M": 4.0
+    },
+    {
+      "modelPattern": "claude-opus-4",
+      "displayName": "Claude Opus 4",
+      "provider": "anthropic",
+      "inputCostPer1M": 15.0,
+      "outputCostPer1M": 75.0
+    },
+    {
+      "modelPattern": "deepseek-chat",
+      "displayName": "DeepSeek V3",
+      "provider": "deepseek",
+      "inputCostPer1M": 0.27,
+      "outputCostPer1M": 1.1
+    },
+    {
+      "modelPattern": "deepseek-reasoner",
+      "displayName": "DeepSeek R1",
+      "provider": "deepseek",
+      "inputCostPer1M": 0.55,
+      "outputCostPer1M": 2.19
+    },
+    {
+      "modelPattern": "gemini-2.5-pro",
+      "displayName": "Gemini 2.5 Pro",
+      "provider": "google",
+      "inputCostPer1M": 1.25,
+      "outputCostPer1M": 10.0
+    },
+    {
+      "modelPattern": "gemini-2.5-flash",
+      "displayName": "Gemini 2.5 Flash",
+      "provider": "google",
+      "inputCostPer1M": 0.15,
+      "outputCostPer1M": 0.6
+    }
+  ]
+}

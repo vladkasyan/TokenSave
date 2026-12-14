@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                   String    @id @default(cuid())
+  email                String    @unique
+  name                 String?
+  passwordHash         String?   @map("password_hash")
+  plan                 String    @default("free")
+  stripeCustomerId     String?   @map("stripe_customer_id")
+  stripeSubscriptionId String?   @map("stripe_subscription_id")
+  createdAt            DateTime  @default(now()) @map("created_at")
+  projects             Project[]
+
+  @@map("users")
+}
+
+model Project {
+  id                   String       @id @default(cuid())
+  userId               String       @map("user_id")
+  name                 String
+  slug                 String
+  encryptedProviderKey String?      @map("encrypted_provider_key")
+  defaultProvider      String       @default("openai") @map("default_provider")
+  monthlyRequestLimit  Int          @default(10000) @map("monthly_request_limit")
+  createdAt            DateTime     @default(now()) @map("created_at")
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  apiKeys     ApiKey[]
+  requestLogs RequestLog[]
+
+  @@unique([userId, slug])
+  @@index([userId])
+  @@map("projects")
+}
+
+model ApiKey {
+  id            String       @id @default(cuid())
+  projectId     String       @map("project_id")
+  name          String
+  keyPrefix     String       @map("key_prefix")
+  keyHash       String       @unique @map("key_hash")
+  rawKeyPreview String       @map("raw_key_preview")
+  isActive      Boolean      @default(true) @map("is_active")
+  lastUsedAt    DateTime?    @map("last_used_at")
+  createdAt     DateTime     @default(now()) @map("created_at")
+
+  project     Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  requestLogs RequestLog[]
+
+  @@index([projectId])
+  @@map("api_keys")
+}
+
+model RequestLog {
+  id                 String   @id @default(cuid())
+  projectId          String   @map("project_id")
+  apiKeyId           String?  @map("api_key_id")
+  model              String
+  provider           String
+  optimizationTag    String   @default("untagged") @map("optimization_tag")
+  baselineTokens     Int      @map("baseline_tokens")
+  actualPromptTokens Int      @map("actual_prompt_tokens")
+  completionTokens   Int      @map("completion_tokens")
+  tokensSaved        Int      @map("tokens_saved")
+  compressionRatio   Float    @map("compression_ratio")
+  baselineCostUsd    Float    @map("baseline_cost_usd")
+  actualCostUsd      Float    @map("actual_cost_usd")
+  usdSaved           Float    @map("usd_saved")
+  latencyMs          Int      @map("latency_ms")
+  proxyOverheadMs    Int      @map("proxy_overhead_ms")
+  isStreaming        Boolean  @default(false) @map("is_streaming")
+  statusCode         Int      @default(200) @map("status_code")
+  createdAt          DateTime @default(now()) @map("created_at")
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  apiKey  ApiKey? @relation(fields: [apiKeyId], references: [id], onDelete: SetNull)
+
+  @@index([projectId, createdAt])
+  @@index([projectId, optimizationTag])
+  @@map("request_logs")
+}
+
+model ModelPricing {
+  id             String   @id @default(cuid())
+  modelPattern   String   @unique @map("model_pattern")
+  displayName    String   @map("display_name")
+  provider       String
+  inputCostPer1M Float    @map("input_cost_per_1m")
+  outputCostPer1M Float   @map("output_cost_per_1m")
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@map("model_pricing")
+}
