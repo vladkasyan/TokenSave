@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const SITE_TITLE =
@@ -37,6 +38,7 @@ export default function RootLayout({
         className="min-h-screen w-full overflow-x-hidden bg-zinc-950 font-sans text-zinc-100"
       >
         {children}
+        <Analytics />
       </body>
     </html>
   );
